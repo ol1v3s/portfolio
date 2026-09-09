@@ -1,17 +1,17 @@
 const projects = [
   {
-    title: "Budget Planner",
-    type: "Deployed full-stack application",
+    title: "Ordo",
+    type: "Deployed full-stack personal-finance platform",
     featured: true,
-    description: "A deployed personal finance application for tracking user-specific expenses, setting category budgets, filtering activity, and understanding spending through visualizations.",
+    description: "A full-stack personal-finance platform for expense tracking, monthly category budgets, statement import and confirmation, and historical spending insights.",
     highlights: [
-      "ASP.NET Identity and JWT authentication with email confirmation and password reset via the Gmail API",
-      "Rate-limited confirmation recovery and account-enumeration-resistant account responses",
-      "Integration and service testing across a React, ASP.NET Core, and PostgreSQL stack",
-      "Deployed with Vercel, Render, and Neon",
+      "Turns financial records into reviewable transactions with corrections and duplicate detection, then persists confirmed expenses with source provenance",
+      "ASP.NET Identity and JWT authentication with Gmail API account recovery and rate limiting",
+      "PostgreSQL migrations, automated testing, and CI with GitHub Actions",
+      "Deployed using Docker, Vercel, Render, and Neon",
     ],
     tech: ["React", "ASP.NET Core", "PostgreSQL", "xUnit", "Docker"],
-    github: "https://github.com/OL1V3S/budget_planner",
+    github: "https://github.com/OL1V3S/ordo",
     live: "https://oli-budget-planner.vercel.app",
   },
   {
