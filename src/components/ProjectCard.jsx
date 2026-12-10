@@ -1,37 +1,37 @@
-function ExternalLink({ href, children, primary = false }) {
+import templo from "../assets/work-templo.webp";
+
+function Thumb({ visual }) {
+  if (visual === "templo") {
+    return <img src={templo} alt="" width="1200" height="697" loading="lazy" decoding="async" />;
+  }
+  if (visual === "ordo") {
+    return <span className="thumb-ordo">ordo</span>;
+  }
   return (
-    <a className={primary ? "project-link project-link-primary" : "project-link"} href={href} target="_blank" rel="noopener noreferrer">
-      {children} <span aria-hidden="true">↗</span>
-    </a>
+    <span className="thumb-grocery">
+      <span></span><span></span><span></span><span></span>
+    </span>
   );
 }
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project }) {
+  const href = project.live || project.github;
+
   return (
-    <article className={`project-card${project.featured ? " project-featured" : ""}`} data-reveal>
-      <div className="project-header">
-        <div>
-          <p className="project-number">{String(index + 1).padStart(2, "0")}</p>
-          <p className="project-type">{project.type}</p>
-        </div>
-        <span className="project-arrow" aria-hidden="true">↗</span>
+    <li id={project.id} className="entry">
+      <a className="entry-thumb" href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        <Thumb visual={project.visual} />
+      </a>
+      <div>
+        <h3 className="entry-title">
+          <a href={href} target="_blank" rel="noopener noreferrer">{project.title} <span aria-hidden="true">↗</span></a>
+        </h3>
+        <p className="entry-kind">{project.type}</p>
+        <p className="entry-text">{project.description}</p>
+        <ul className="entry-points">{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+        <ul className="tags" aria-label="Technologies used">{project.tech.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+        {project.live && <p className="entry-links"><a href={project.github} target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>}
       </div>
-      <div className="project-body">
-        <div className="project-summary">
-          <h3>{project.title}</h3>
-          <p>{project.description}</p>
-          <div className="project-tech" aria-label={`${project.title} technologies`}>
-            {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
-          </div>
-        </div>
-        <ul className="project-highlights">
-          {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-        </ul>
-      </div>
-      <div className="project-links">
-        {project.live && <ExternalLink href={project.live} primary>Live {project.featured ? "app" : "site"}</ExternalLink>}
-        <ExternalLink href={project.github}>GitHub repository</ExternalLink>
-      </div>
-    </article>
+    </li>
   );
 }

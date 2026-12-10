@@ -1,36 +1,30 @@
-import SectionHeading from "./SectionHeading";
-
-const stack = [
-  { label: "Languages", items: "Java, C#, Python, C, JavaScript, SQL" },
-  { label: "Backend", items: "ASP.NET Core, Entity Framework Core, REST APIs, Java / JSP" },
-  { label: "Frontend", items: "React, Vite" },
-  { label: "Data", items: "PostgreSQL, SQL Server, MySQL" },
-  { label: "Tools", items: "Git, Docker, GitHub Actions, xUnit, ArcGIS" },
-];
+const ext = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
-      <div className="container">
-        <SectionHeading index="01" title="About" id="about-title" />
-        <div className="about-grid" data-reveal>
-          <div className="about-copy">
-            <p className="about-lead">I’m pursuing a B.S. in Computer Science at UNL, graduating in May 2027 with a 3.93 GPA.</p>
-            <p>My work spans backend services, database-backed applications, and the React interfaces around them. I’m currently applying these skills in Applications Development at Metropolitan Utilities District and in Raikes School Design Studio.</p>
-            <p>I’m most interested in backend, full-stack, and general software engineering roles.</p>
-          </div>
-          <div className="stack-panel" aria-label="Technical stack">
-            <p className="panel-label">core stack</p>
-            <dl className="stack-list">
-              {stack.map((group) => (
-                <div key={group.label}>
-                  <dt>{group.label}</dt>
-                  <dd>{group.items}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+    <section id="about" className="section" aria-label="About me">
+      <h2 className="section-label">About</h2>
+      <div className="prose">
+        <p>
+          I’m a computer science senior at the <a href="https://www.unl.edu" {...ext}>University of Nebraska–Lincoln</a>,
+          with a minor in music.
+        </p>
+        <p>
+          Right now I’m an IT intern at the <a href="https://www.mudomaha.com" {...ext}>Metropolitan Utilities District</a> in
+          Omaha, working on internal applications for a public utility that serves about
+          200,000 customers. I’m also a software developer on a project through
+          the Raikes School Design Studio, and I’ve been a teaching assistant for Data Structures &amp;
+          Algorithms and a learning assistant for intro Python.
+        </p>
+        <p>
+          On my own, I built <a href="#ordo">Ordo</a>, a personal-finance app with
+          more than 1,000 automated tests, and a <a href="#templo-bautista">website for a local church</a> that’s
+          in use today.
+        </p>
+        <p>
+          I’m looking for full-time backend, full-stack, or product engineering roles
+          starting after I graduate in May 2027, in Nebraska, Colorado, or remote.
+        </p>
       </div>
     </section>
   );

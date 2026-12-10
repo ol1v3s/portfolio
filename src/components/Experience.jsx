@@ -1,60 +1,60 @@
-import SectionHeading from "./SectionHeading";
-
 const roles = [
   {
     company: "Metropolitan Utilities District",
-    role: "Information Technology Intern — Applications Development",
-    date: "Feb. 2026 – Present",
-    summary: "Building and improving internal, database-backed applications used across utility workflows.",
+    href: "https://www.mudomaha.com",
+    role: "IT Intern, Applications Development",
+    date: "2026 — Now",
+    summary: "Internal, database-backed applications for a public utility serving about 200,000 customers in Omaha.",
     bullets: [
-      "Deliver functionality across Java, JSP, JavaScript, SQL, REST API, DAO, frontend, and database layers.",
-      "Improve GIS and SAP workflows through validation, duplicate-submission prevention, debugging, clearer feedback, and ArcGIS auto-zoom.",
-      "Coordinate production changes across repositories and databases while improving maintainability with reusable date validation and properties-based configuration.",
-    ],
+      "Built a server-side date-validation utility for customer-facing service forms, enforcing business-day, holiday, and earliest-date rules even when client-side JavaScript is bypassed.",
+      "Implemented a database-backed internal admin feature across Java, JSP, JavaScript, and SQL, adding a DAO query and a REST endpoint that returns JSON, and replacing a legacy prompt workflow with a dropdown.",
+      "Coordinated water-meter and impact-fee changes across three application repositories and the database, and fixed a frontend state bug that appeared after page refreshes.",
+      "Improved ArcGIS/SAP outage workflows by preventing duplicate submissions, fixing conditional popup failures, and adding automatic map zoom.",    ],
+    tech: ["Java", "JSP", "JavaScript", "SQL", "ArcGIS", "SAP"],
   },
   {
     company: "Raikes School Design Studio",
-    role: "Design Studio Associate",
-    date: "Aug. 2026 – Present",
-    summary: "Selected for a year-long, industry-sponsored software development program working with an external client to design and deliver a production-oriented software solution.",
+    role: "Software Developer, Workshop",
+    date: "2026 — Now",
+    summary: "A year-long, industry-sponsored client project. Our team is starting an AI agent, with a React frontend and TypeScript backend, to help business and sales professionals work more efficiently.",
+    tech: ["React", "TypeScript"],
   },
   {
     company: "University of Nebraska–Lincoln",
     role: "Undergraduate Learning Assistant",
-    date: "Jan. 2026 – May 2026",
-    summary: "Guided students through introductory Python programming, debugging, and problem solving during labs and office hours.",
-    compact: true,
+    date: "Spring 2026",
+    summary: "Helped about 50 students in intro Python with debugging and problem solving during labs and office hours.",
+    tech: ["Python"],
   },
   {
     company: "University of Nebraska–Lincoln",
-    role: "Undergraduate Teaching Assistant — Data Structures & Algorithms",
-    date: "Aug. 2025 – Dec. 2025",
-    summary: "Mentored students on data structures, algorithms, debugging, and complexity analysis during office hours.",
-    compact: true,
+    role: "Teaching Assistant, Data Structures & Algorithms",
+    date: "Fall 2025",
+    summary: "Held office hours for about 50 students on data structures, algorithms, debugging, and complexity analysis.",
   },
 ];
 
-function ExperienceItem({ item }) {
-  return (
-    <article className={`experience-item${item.compact ? " experience-item-compact" : ""}`} data-reveal>
-      <div className="experience-meta"><p>{item.date}</p><span aria-hidden="true"></span></div>
-      <div className="experience-content">
-        <p className="experience-company">{item.company}</p>
-        <h3>{item.role}</h3>
-        <p>{item.summary}</p>
-        {item.bullets && <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-      </div>
-    </article>
-  );
-}
-
 export default function Experience() {
   return (
-    <section id="experience" className="section section-alt" aria-labelledby="experience-title">
-      <div className="container">
-        <SectionHeading index="02" title="Experience" id="experience-title" intro="Professional work building software with real users, systems, and delivery constraints." />
-        <div className="experience-list">{roles.map((item) => <ExperienceItem item={item} key={item.role} />)}</div>
-      </div>
+    <section id="experience" className="section" aria-label="Experience">
+      <h2 className="section-label">Experience</h2>
+      <ol className="entries">
+        {roles.map((item) => (
+          <li className="entry" key={item.role}>
+            <p className="entry-date">{item.date}</p>
+            <div>
+              <h3 className="entry-title">
+                {item.role} <span className="entry-at">·</span>{" "}
+                {item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.company}</a> : <span>{item.company}</span>}
+              </h3>
+              <p className="entry-text">{item.summary}</p>
+              {item.bullets && <ul className="entry-points">{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+              {item.tech && <ul className="tags" aria-label="Technologies used">{item.tech.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a className="more-link" href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noopener noreferrer">View full resume <span aria-hidden="true">↗</span></a>
     </section>
   );
 }
